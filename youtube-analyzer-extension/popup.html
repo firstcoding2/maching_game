@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Analytics Pro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 400px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+    }
+    
+    .header {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      text-align: center;
+      border-bottom: 3px solid #ff0000;
+    }
+    
+    .header h1 {
+      font-size: 20px;
+      color: #ff0000;
+      margin-bottom: 5px;
+    }
+    
+    .header p {
+      font-size: 12px;
+      color: #666;
+    }
+    
+    .content {
+      background: white;
+      padding: 20px;
+    }
+    
+    .feature-btn {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .feature-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .feature-btn:active {
+      transform: translateY(0);
+    }
+    
+    .feature-btn.secondary {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    
+    .feature-btn.success {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+    
+    .feature-btn.warning {
+      background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    }
+    
+    .status {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      text-align: center;
+      display: none;
+    }
+    
+    .status.info {
+      background: #e3f2fd;
+      color: #1976d2;
+      display: block;
+    }
+    
+    .status.success {
+      background: #e8f5e9;
+      color: #388e3c;
+      display: block;
+    }
+    
+    .status.error {
+      background: #ffebee;
+      color: #c62828;
+      display: block;
+    }
+    
+    .footer {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 15px;
+      text-align: center;
+      font-size: 11px;
+      color: #666;
+    }
+    
+    .icon {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🎬 YouTube Analytics Pro</h1>
+    <p>유튜브 크리에이터를 위한 종합 분석 도구</p>
+  </div>
+  
+  <div class="content">
+    <button class="feature-btn" id="analyzeVideo">
+      <span class="icon">📊</span>
+      영상 상세 분석
+    </button>
+    
+    <button class="feature-btn secondary" id="extractScript">
+      <span class="icon">📝</span>
+      스크립트 추출
+    </button>
+    
+    <button class="feature-btn success" id="analyzeViews">
+      <span class="icon">📈</span>
+      조회수 트렌드 분석
+    </button>
+    
+    <button class="feature-btn warning" id="analyzeTags">
+      <span class="icon">🏷️</span>
+      태그 및 SEO 분석
+    </button>
+    
+    <button class="feature-btn" id="competitorAnalysis">
+      <span class="icon">🎯</span>
+      경쟁 채널 분석
+    </button>
+    
+    <button class="feature-btn secondary" id="bestTime">
+      <span class="icon">⏰</span>
+      최적 업로드 시간
+    </button>
+    
+    <div id="status" class="status"></div>
+  </div>
+  
+  <div class="footer">
+    <p>현재 유튜브 페이지에서 사용하세요</p>
+    <p>v1.0.0 | Made for Creators</p>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+/* YouTube Analytics Pro - Custom Styles */
+
+/* 분석 패널 인라인 스타일 외에도 전역 스타일 정의 */
+
+/* 유튜브 페이지에 분석 버튼 추가 (선택적) */
+.yt-analytics-inject-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  cursor: pointer;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.yt-analytics-inject-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.yt-analytics-inject-btn:active {
+  transform: scale(0.95);
+}
+
+/* 로딩 애니메이션 */
+@keyframes yt-analytics-pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.yt-analytics-loading {
+  animation: yt-analytics-pulse 1.5s infinite;
+}
+
+/* 결과 하이라이트 */
+.yt-analytics-highlight {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+/* 통계 카드 */
+.yt-analytics-stat-card {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 10px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #667eea;
+}
+
+.yt-analytics-stat-card.success {
+  border-left-color: #4caf50;
+}
+
+.yt-analytics-stat-card.warning {
+  border-left-color: #ff9800;
+}
+
+.yt-analytics-stat-card.danger {
+  border-left-color: #f44336;
+}
+
+/* 태그 클라우드 */
+.yt-tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+}
+
+.yt-tag-item {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.yt-tag-item:hover {
+  background: #1976d2;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* 진행률 바 */
+.yt-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.yt-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* 툴팁 */
+.yt-tooltip {
+  position: relative;
+  cursor: help;
+}
+
+.yt-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s;
+  z-index: 10001;
+}
+
+.yt-tooltip:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
